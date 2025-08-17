@@ -7,6 +7,7 @@ type Handle = "n" | "s" | "e" | "w" | "ne" | "nw" | "se" | "sw";
 interface Props {
   containerRef: React.RefObject<HTMLElement | null>;
   initial: Rect;
+  zIndex: number;
   min?: Min;
   children: React.ReactNode;
   /** шаг сетки (опция). По умолчанию без привязки */
@@ -25,6 +26,7 @@ export const TransformableWrapper: React.FC<Props> = ({
   lockResize = false,
   lockDrag = false,
   children,
+  zIndex,
 }) => {
   const [rect, setRect] = useState<Rect>(initial);
   const [containerBox, setContainerBox] = useState<DOMRect | null>(null);
@@ -50,7 +52,8 @@ export const TransformableWrapper: React.FC<Props> = ({
   }, [containerRef]);
 
   // хелперы
-  const clamp = (val: number, min: number, max: number) => Math.max(min, Math.min(max, val));
+  const clamp = (val: number, min: number, max: number) =>
+    Math.max(min, Math.min(max, val));
   const snapIfNeed = (v: number) => (snap ? Math.round(v / snap) * snap : v);
 
   const clampRectToContainer = (r: Rect): Rect => {
@@ -66,13 +69,21 @@ export const TransformableWrapper: React.FC<Props> = ({
   };
 
   // ========= DRAG =========
-  const dragState = useRef<{ startX: number; startY: number; startRect: Rect } | null>(null);
+  const dragState = useRef<{
+    startX: number;
+    startY: number;
+    startRect: Rect;
+  } | null>(null);
 
   const onDragStart: React.PointerEventHandler<HTMLDivElement> = (e) => {
     if (lockDrag) return;
     if ((e.target as HTMLElement).dataset.handle) return; // если попали по ручке — не драг
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
-    dragState.current = { startX: e.clientX, startY: e.clientY, startRect: { ...rect } };
+    dragState.current = {
+      startX: e.clientX,
+      startY: e.clientY,
+      startRect: { ...rect },
+    };
   };
 
   const onDragMove: React.PointerEventHandler<HTMLDivElement> = (e) => {
@@ -106,12 +117,18 @@ export const TransformableWrapper: React.FC<Props> = ({
     startRect: Rect;
   } | null>(null);
 
-  const onResizeStart = (h: Handle) => (e: React.PointerEvent<HTMLDivElement>) => {
-    if (lockResize) return;
-    e.stopPropagation();
-    (boxRef.current as HTMLElement).setPointerCapture(e.pointerId);
-    rsState.current = { handle: h, startX: e.clientX, startY: e.clientY, startRect: { ...rect } };
-  };
+  const onResizeStart =
+    (h: Handle) => (e: React.PointerEvent<HTMLDivElement>) => {
+      if (lockResize) return;
+      e.stopPropagation();
+      (boxRef.current as HTMLElement).setPointerCapture(e.pointerId);
+      rsState.current = {
+        handle: h,
+        startX: e.clientX,
+        startY: e.clientY,
+        startRect: { ...rect },
+      };
+    };
 
   const onResizeMove: React.PointerEventHandler<HTMLDivElement> = (e) => {
     if (!rsState.current) return;
@@ -211,6 +228,7 @@ export const TransformableWrapper: React.FC<Props> = ({
         transform: `translate(${rect.x}px, ${rect.y}px)`,
         width: rect.w,
         height: rect.h,
+        zIndex,
       }}
       onPointerDown={onDragStart}
       onPointerMove={(e) => {
@@ -223,7 +241,9 @@ export const TransformableWrapper: React.FC<Props> = ({
       }}
     >
       {/* Контент */}
-      <div className="tw-content">{children}</div>
+      <div className="tw-content" style={{ display: "flex" }}>
+        {children}
+      </div>
 
       {/* Рамка + ручки */}
       <div className="tw-border" />

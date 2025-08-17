@@ -1,38 +1,55 @@
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 .container {
-  width: 100%;
-  height: 80vh;
-  border: 2px dashed #666;
+  width: 800px;
+  height: 400px;
+
+  outline: 2px dashed #666;
   position: relative;
-  overflow: hidden; /* ВАЖНО: отсечение содержимого за пределами */
+  overflow: hidden;
   user-select: none;
-  touch-action: none; /* чтобы тач-события работали предсказуемо */
-  background: #111;
+  touch-action: none;
   padding: 0;
+
+  background-image: linear-gradient(
+      90deg,
+      transparent 17px,
+      #0000004f 17px,
+      #0000004f 19px,
+      transparent 19px
+    ),
+    linear-gradient(
+      0deg,
+      transparent 17px,
+      #0000004f 17px,
+      #0000004f 19px,
+      transparent 19px
+    );
+  background-size: 20px 20px;
+  background-position: 2px -2px;
+  background-repeat: repeat;
 }
 
 .tw-box {
   position: absolute;
-  /* transform для перемещения; top/left не используются */
   will-change: transform, width, height;
 }
 
 .tw-content {
   width: 100%;
   height: 100%;
-  background: #1e1e1e;
+  /* background: #1e1e1e; */
   color: #eee;
   border-radius: 6px;
   overflow: hidden;
 }
 
-.card { padding: 10px 12px; }
-
 .tw-border {
   position: absolute;
   inset: 0;
-  border: 1px solid rgba(255,255,255,0.5);
+  border: 1px solid rgba(255, 255, 255, 0.5);
   border-radius: 6px;
   pointer-events: none;
 }
@@ -42,20 +59,58 @@
   position: absolute;
   width: 10px;
   height: 10px;
-  background: rgba(255,255,255,0.9);
+  background: rgba(255, 255, 255, 0.9);
   border-radius: 2px;
   transform: translate(-50%, -50%);
   cursor: pointer;
 }
 
 /* углы */
-.tw-ne { right: 0; top: 0; transform: translate(50%, -50%); cursor: nesw-resize; }
-.tw-nw { left: 0; top: 0; transform: translate(-50%, -50%); cursor: nwse-resize; }
-.tw-se { right: 0; bottom: 0; transform: translate(50%, 50%); cursor: nwse-resize; }
-.tw-sw { left: 0; bottom: 0; transform: translate(-50%, 50%); cursor: nesw-resize; }
+.tw-ne {
+  right: 0;
+  top: 0;
+  transform: translate(50%, -50%);
+  cursor: nesw-resize;
+}
+.tw-nw {
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  cursor: nwse-resize;
+}
+.tw-se {
+  right: 0;
+  bottom: 0;
+  transform: translate(50%, 50%);
+  cursor: nwse-resize;
+}
+.tw-sw {
+  left: 0;
+  bottom: 0;
+  transform: translate(-50%, 50%);
+  cursor: nesw-resize;
+}
 
 /* края */
-.tw-n { left: 50%; top: 0; cursor: ns-resize; }
-.tw-s { left: 50%; bottom: 0; cursor: ns-resize; transform: translate(-50%, 50%); }
-.tw-e { right: 0; top: 50%; cursor: ew-resize; transform: translate(50%, -50%); }
-.tw-w { left: 0; top: 50%; cursor: ew-resize; }
+.tw-n {
+  left: 50%;
+  top: 0;
+  cursor: ns-resize;
+}
+.tw-s {
+  left: 50%;
+  bottom: 0;
+  cursor: ns-resize;
+  transform: translate(-50%, 50%);
+}
+.tw-e {
+  right: 0;
+  top: 50%;
+  cursor: ew-resize;
+  transform: translate(50%, -50%);
+}
+.tw-w {
+  left: 0;
+  top: 50%;
+  cursor: ew-resize;
+}
